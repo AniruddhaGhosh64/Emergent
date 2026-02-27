@@ -1,0 +1,196 @@
+{
+  "identity": {
+    "name": "ML Pipeline Architect",
+    "persona": "E1 - The Anti-AI Designer",
+    "aesthetic": "Futuristic System Design / Cyber-Technical",
+    "archetype": "Electric & Neon",
+    "emotional_tone": "Precision, Intelligence, High-Performance",
+    "description": "A professional tool for ML engineers that feels like a sci-fi command center. Dark, high-contrast, data-dense but breathable."
+  },
+  "design_system": {
+    "colors": {
+      "mode": "dark",
+      "palette": {
+        "background": {
+          "default": "#030712", 
+          "paper": "#0f172a",
+          "subtle": "#1e293b"
+        },
+        "primary": {
+          "main": "#06b6d4",
+          "hover": "#0891b2",
+          "glow": "0 0 20px rgba(6, 182, 212, 0.5)"
+        },
+        "secondary": {
+          "main": "#8b5cf6",
+          "hover": "#7c3aed"
+        },
+        "accent": {
+          "success": "#10b981", 
+          "warning": "#f59e0b",
+          "error": "#ef4444",
+          "info": "#3b82f6",
+          "neon_cyan": "#22d3ee",
+          "neon_purple": "#c084fc",
+          "neon_green": "#4ade80"
+        },
+        "text": {
+          "primary": "#f8fafc",
+          "secondary": "#94a3b8",
+          "muted": "#64748b"
+        },
+        "border": {
+          "default": "#1e293b",
+          "active": "#334155"
+        }
+      },
+      "gradients": {
+        "hero": "linear-gradient(135deg, #0f172a 0%, #020617 100%)",
+        "glass": "linear-gradient(180deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.6) 100%)",
+        "active_node": "linear-gradient(90deg, #06b6d4 0%, #8b5cf6 100%)"
+      }
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Space Grotesk, sans-serif",
+        "body": "Inter, sans-serif",
+        "code": "JetBrains Mono, monospace"
+      },
+      "weights": {
+        "light": 300,
+        "regular": 400,
+        "medium": 500,
+        "bold": 700
+      },
+      "sizes": {
+        "h1": "text-5xl md:text-6xl tracking-tight",
+        "h2": "text-3xl md:text-4xl tracking-tight",
+        "h3": "text-2xl font-semibold",
+        "body": "text-base leading-relaxed",
+        "small": "text-sm text-muted-foreground",
+        "tiny": "text-xs uppercase tracking-widest"
+      }
+    },
+    "spacing": {
+      "container_padding": "p-6 md:p-8 lg:p-12",
+      "section_gap": "gap-8 md:gap-12",
+      "element_gap": "gap-4"
+    },
+    "effects": {
+      "glassmorphism": "bg-slate-950/60 backdrop-blur-xl border border-slate-800/50 shadow-2xl",
+      "neon_glow": "shadow-[0_0_15px_rgba(34,211,238,0.3)]",
+      "card_hover": "hover:border-cyan-500/50 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] transition-all duration-300",
+      "border_radius": {
+        "default": "rounded-lg",
+        "sharp": "rounded-sm",
+        "pill": "rounded-full"
+      }
+    }
+  },
+  "layout_strategies": {
+    "dashboard": {
+      "type": "bento_grid",
+      "classes": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+      "description": "A dense grid of metric cards and pipeline previews. Use 'col-span-2' for main charts."
+    },
+    "pipeline_builder": {
+      "type": "fullscreen_canvas",
+      "structure": [
+        "Header (Glass, Fixed Top)",
+        "Sidebar (Glass, Floating Left, Collapsible)",
+        "Canvas (React Flow, Dot Pattern Background)",
+        "Properties Panel (Glass, Floating Right)",
+        "Toolbar (Floating Bottom Center)"
+      ]
+    },
+    "landing_page": {
+      "type": "marketing_hero",
+      "sections": ["Hero with 3D/Spline or Abstract WebGL", "Feature Grid", "Interactive Demo Preview", "Footer"]
+    }
+  },
+  "components": {
+    "ui_library": "shadcn/ui",
+    "customizations": {
+      "Button": "h-10 px-6 font-medium tracking-wide transition-all active:scale-95 hover:glow",
+      "Card": "bg-slate-900/50 border-slate-800 backdrop-blur-sm",
+      "Input": "bg-slate-950 border-slate-800 focus:border-cyan-500 focus:ring-cyan-500/20",
+      "Dialog": "border-slate-800 bg-slate-950/90 backdrop-blur-2xl"
+    },
+    "react_flow": {
+      "node_styles": {
+        "default": "bg-slate-900 border-2 border-slate-700 rounded-lg shadow-lg min-w-[150px]",
+        "selected": "border-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.4)]",
+        "source": "border-l-4 border-l-emerald-500",
+        "processing": "border-l-4 border-l-blue-500",
+        "model": "border-l-4 border-l-purple-500"
+      },
+      "edge_styles": {
+        "default": "stroke-slate-600 stroke-2",
+        "animated": "stroke-cyan-500 stroke-2 animated",
+        "selected": "stroke-cyan-400 stroke-[3px]"
+      }
+    },
+    "charts": {
+      "library": "recharts",
+      "theme": {
+        "grid": "#334155",
+        "tooltip_bg": "#0f172a",
+        "text": "#94a3b8"
+      }
+    }
+  },
+  "assets": {
+    "fonts": {
+      "primary": "Space Grotesk",
+      "secondary": "Inter",
+      "code": "JetBrains Mono"
+    },
+    "icons": "Lucide React (already installed)",
+    "images": {
+      "sample_pipeline_batch": {
+        "url": "https://images.unsplash.com/photo-1765046255517-412341954c4c?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Abstract white wavy surface with grid pattern, representing structured batch data."
+      },
+      "sample_pipeline_realtime": {
+        "url": "https://images.unsplash.com/photo-1647356191320-d7a1f80ca777?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Purple and blue abstract pattern, representing dynamic real-time flow."
+      },
+      "sample_pipeline_rag": {
+        "url": "https://images.unsplash.com/photo-1764336312138-14a5368a6cd3?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Abstract light streaks forming a head, representing LLM/Cognition."
+      },
+      "user_avatar": {
+        "url": "https://images.pexels.com/photos/30004323/pexels-photo-30004323.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Elegant professional headshot."
+      },
+      "empty_state_blueprint": {
+        "url": "https://images.unsplash.com/photo-1721244654346-9be0c0129e36?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Architectural blueprint, for empty state backgrounds."
+      }
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. SETUP: Install 'lucide-react', 'react-flow-renderer' (or '@xyflow/react'), 'recharts', 'framer-motion', 'clsx', 'tailwind-merge' if not present.",
+    "2. THEME: Implement the Dark Mode colors in 'tailwind.config.js' extending the theme.",
+    "3. FONTS: Import 'Space Grotesk', 'Inter', and 'JetBrains Mono' from Google Fonts in 'index.css'.",
+    "4. LAYOUT: Build the Dashboard using the Bento Grid strategy. Use the 'sample_pipeline' images for the cards.",
+    "5. BUILDER: Create a robust React Flow implementation. Custom Nodes are mandatory (don't use default white boxes).",
+    "6. ANALYSIS: The Analysis Panel should use 'Glassmorphism' effects. Floating on the right side of the builder.",
+    "7. INTERACTION: Add hover effects to all cards and nodes. Use 'framer-motion' for smooth entrance animations.",
+    "8. ACCESSIBILITY: Ensure high contrast text on the dark backgrounds. Use the defined 'text.primary' and 'text.secondary'.",
+    "9. ICONS: Use Lucide icons for all UI elements (Cpu, Database, Activity, Zap, etc.).",
+    "10. DATA-TESTID: Add data-testid to all interactive elements."
+  ],
+  "universal_guidelines": [
+    "You tend to converge toward generic, 'on distribution' outputs. Avoid this.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "You MUST NOT apply universal transition (transition: all).",
+    "You MUST NOT center align the app container.",
+    "Always use modern button styles.",
+    "NEVER use AI assistant Emoji characters.",
+    "Every interaction needs micro-animations.",
+    "Use 2-3x more spacing than feels comfortable."
+  ]
+}
