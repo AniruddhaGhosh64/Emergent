@@ -17,7 +17,7 @@
       "success": true,
       "details": "User: Demo User",
       "response_data": {
-        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkZW1vLXVzZXItMDAxIiwiZXhwIjoxNzc1OTk5NjIzfQ.UKJxilx3e6akmkG5BQiJEelo8dGLUKtliMGmF379LII",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkZW1vLXVzZXItMDAxIiwiZXhwIjoxNzc2MDIwMDgxfQ.yf2BU1kXlFo4AL3-pTdRP4KXB8HktX11MmX9Ahy3AAE",
         "user": {
           "id": "demo-user-001",
           "email": "demo@mlpipeline.dev",
@@ -30,30 +30,30 @@
     {
       "test": "Guest Login",
       "success": true,
-      "details": "Guest user created: Guest_18301b",
+      "details": "Guest user created: Guest_336553",
       "response_data": {
-        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxODMwMWI0NC01NzhlLTQ0ZmYtYWJiZC1hMmIxMjBlNmQ3ZTMiLCJleHAiOjE3NzU5OTk2MjN9.YLiy8H4z6Jz7sulxkfWH1jWUDUu4PRsJ_3YWbf1Jevs",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzMzY1NTM0ZS1lYTg5LTRkYjktOWFkZS1hYmI1Nzc5NzQ0OGUiLCJleHAiOjE3NzYwMjAwODF9.CELJ2NpKa94sYJZWe-1fE72vxOcWhidHiroUktnYawU",
         "user": {
-          "id": "18301b44-578e-44ff-abbd-a2b120e6d7e3",
-          "email": "guest_18301b@guest.local",
-          "name": "Guest_18301b",
+          "id": "3365534e-ea89-4db9-9ade-abb57797448e",
+          "email": "guest_336553@guest.local",
+          "name": "Guest_336553",
           "is_guest": true,
-          "created_at": "2026-04-11T13:13:43.981017+00:00"
+          "created_at": "2026-04-11T18:54:41.634211+00:00"
         }
       }
     },
     {
       "test": "User Registration",
       "success": true,
-      "details": "User created: test_user_131344@test.com",
+      "details": "User created: test_user_185441@test.com",
       "response_data": {
-        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4NjY3ZDc2MS0xODNlLTRkNTgtOWUxNC04ZmEzMjk3Y2U2MWQiLCJleHAiOjE3NzU5OTk2MjR9.rjfm2yPgQfG-HEEhQNJLlP8xUUzDX1fkRQXJcWbGB9o",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzODViZGJlOC00YWQwLTRmYjktOTI1MS04OGI4YTQ4MzQ1ODMiLCJleHAiOjE3NzYwMjAwODF9.PSqjkxbUvLZcmEeb6Cxae3Aff6zfQmyYQ4Ee4Etqhx8",
         "user": {
-          "id": "8667d761-183e-4d58-9e14-8fa3297ce61d",
-          "email": "test_user_131344@test.com",
-          "name": "Test User 131344",
+          "id": "385bdbe8-4ad0-4fb9-9251-88b8a4834583",
+          "email": "test_user_185441@test.com",
+          "name": "Test User 185441",
           "is_guest": false,
-          "created_at": "2026-04-11T13:13:44.321208+00:00"
+          "created_at": "2026-04-11T18:54:41.982767+00:00"
         }
       }
     },
@@ -62,11 +62,11 @@
       "success": true,
       "details": "",
       "response_data": {
-        "id": "8667d761-183e-4d58-9e14-8fa3297ce61d",
-        "email": "test_user_131344@test.com",
-        "name": "Test User 131344",
+        "id": "385bdbe8-4ad0-4fb9-9251-88b8a4834583",
+        "email": "test_user_185441@test.com",
+        "name": "Test User 185441",
         "is_guest": false,
-        "created_at": "2026-04-11T13:13:44.321208+00:00"
+        "created_at": "2026-04-11T18:54:41.982767+00:00"
       }
     },
     {
@@ -87,8 +87,8 @@
       "success": true,
       "details": "Pipeline created: Test Pipeline",
       "response_data": {
-        "id": "757f634e-808f-4ac3-8a40-beebb9a8681f",
-        "user_id": "8667d761-183e-4d58-9e14-8fa3297ce61d",
+        "id": "cc8e240d-0893-4fe4-b9fd-8e58aeceb278",
+        "user_id": "385bdbe8-4ad0-4fb9-9251-88b8a4834583",
         "name": "Test Pipeline",
         "description": "A test pipeline for API testing",
         "nodes": [
@@ -108,8 +108,8 @@
         "edges": [],
         "is_template": false,
         "thumbnail": "",
-        "created_at": "2026-04-11T13:13:44.703215+00:00",
-        "updated_at": "2026-04-11T13:13:44.703215+00:00"
+        "created_at": "2026-04-11T18:54:42.364572+00:00",
+        "updated_at": "2026-04-11T18:54:42.364572+00:00"
       }
     },
     {
@@ -125,8 +125,8 @@
       "success": true,
       "details": "",
       "response_data": {
-        "id": "757f634e-808f-4ac3-8a40-beebb9a8681f",
-        "user_id": "8667d761-183e-4d58-9e14-8fa3297ce61d",
+        "id": "cc8e240d-0893-4fe4-b9fd-8e58aeceb278",
+        "user_id": "385bdbe8-4ad0-4fb9-9251-88b8a4834583",
         "name": "Test Pipeline",
         "description": "A test pipeline for API testing",
         "nodes": [
@@ -146,8 +146,8 @@
         "edges": [],
         "is_template": false,
         "thumbnail": "",
-        "created_at": "2026-04-11T13:13:44.703215+00:00",
-        "updated_at": "2026-04-11T13:13:44.703215+00:00"
+        "created_at": "2026-04-11T18:54:42.364572+00:00",
+        "updated_at": "2026-04-11T18:54:42.364572+00:00"
       }
     },
     {
@@ -155,8 +155,8 @@
       "success": true,
       "details": "",
       "response_data": {
-        "id": "757f634e-808f-4ac3-8a40-beebb9a8681f",
-        "user_id": "8667d761-183e-4d58-9e14-8fa3297ce61d",
+        "id": "cc8e240d-0893-4fe4-b9fd-8e58aeceb278",
+        "user_id": "385bdbe8-4ad0-4fb9-9251-88b8a4834583",
         "name": "Updated Test Pipeline",
         "description": "Updated description",
         "nodes": [
@@ -176,8 +176,8 @@
         "edges": [],
         "is_template": false,
         "thumbnail": "",
-        "created_at": "2026-04-11T13:13:44.703215+00:00",
-        "updated_at": "2026-04-11T13:13:45.081997+00:00"
+        "created_at": "2026-04-11T18:54:42.364572+00:00",
+        "updated_at": "2026-04-11T18:54:42.719705+00:00"
       }
     },
     {
@@ -185,8 +185,8 @@
       "success": true,
       "details": "Analysis score: 2.7/10",
       "response_data": {
-        "id": "f5c3ea6a-96ce-449e-bee3-92386f2d7175",
-        "pipeline_id": "757f634e-808f-4ac3-8a40-beebb9a8681f",
+        "id": "8987fcf4-a50d-44d0-b5eb-9a7e7b7e342f",
+        "pipeline_id": "cc8e240d-0893-4fe4-b9fd-8e58aeceb278",
         "score": 2.7,
         "latency": "Low",
         "scalability": "Low",
@@ -234,7 +234,7 @@
         "node_breakdown": {
           "data_source": 1
         },
-        "created_at": "2026-04-11T13:13:45.181175+00:00"
+        "created_at": "2026-04-11T18:54:42.825137+00:00"
       }
     },
     {
@@ -242,8 +242,8 @@
       "success": true,
       "details": "Cloned pipeline: Updated Test Pipeline (Copy)",
       "response_data": {
-        "id": "a4cc8ef6-14df-400c-b992-12b3bdb728dc",
-        "user_id": "8667d761-183e-4d58-9e14-8fa3297ce61d",
+        "id": "7fb1906a-86dc-40fb-8372-646b9e482a8b",
+        "user_id": "385bdbe8-4ad0-4fb9-9251-88b8a4834583",
         "name": "Updated Test Pipeline (Copy)",
         "description": "Updated description",
         "nodes": [
@@ -263,8 +263,8 @@
         "edges": [],
         "is_template": false,
         "thumbnail": "",
-        "created_at": "2026-04-11T13:13:45.289418+00:00",
-        "updated_at": "2026-04-11T13:13:45.289418+00:00"
+        "created_at": "2026-04-11T18:54:42.933520+00:00",
+        "updated_at": "2026-04-11T18:54:42.933520+00:00"
       }
     },
     {

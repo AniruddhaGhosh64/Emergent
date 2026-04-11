@@ -2,9 +2,21 @@ import { Pipeline, Analysis, TokenResponse } from "../types";
 
 const API_URL = process.env.REACT_APP_BACKEND_URL;
 
+function getToken(): string | null {
+  return sessionStorage.getItem("token");
+}
+
+function setToken(token: string): void {
+  sessionStorage.setItem("token", token);
+}
+
+function removeToken(): void {
+  sessionStorage.removeItem("token");
+}
+
 function getHeaders(): Record<string, string> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
-  const token = localStorage.getItem("token");
+  const token = getToken();
   if (token) headers["Authorization"] = `Bearer ${token}`;
   return headers;
 }
@@ -20,6 +32,8 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   }
   return res.json();
 }
+
+export const tokenStore = { getToken, setToken, removeToken };
 
 export const api = {
   auth: {

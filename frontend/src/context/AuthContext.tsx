@@ -1,6 +1,6 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from "react";
 import { User, TokenResponse } from "../types";
-import { api } from "../api/client";
+import { api, tokenStore } from "../api/client";
 
 interface AuthContextType {
   user: User | null;
@@ -16,49 +16,49 @@ const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [token, setToken] = useState<string | null>(localStorage.getItem("token"));
+  const [token, setToken] = useState<string | null>(tokenStore.getToken());
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (token && !user) {
-      api.auth.me().then(setUser).catch(() => {
-        localStorage.removeItem("token");
-        setToken(null);
-      }).finally(() => setLoading(false));
-    } else if (!token) {
-      setLoading(false);
+      api.auth.me()
+        .then((userData) => setUser(userData))
+        .catch(() => {
+          tokenStore.removeToken();
+          setToken(null);
+        })
+        .finally(() => setLoading(false));
     } else {
       setLoading(false);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [token]);
+  }, [token, user]);
 
-  const handleAuth = (res: TokenResponse) => {
-    localStorage.setItem("token", res.token);
+  const handleAuth = useCallback((res: TokenResponse) => {
+    tokenStore.setToken(res.token);
     setToken(res.token);
     setUser(res.user);
-  };
+  }, []);
 
-  const login = async (email: string, password: string) => {
+  const login = useCallback(async (email: string, password: string) => {
     const res = await api.auth.login(email, password);
     handleAuth(res);
-  };
+  }, [handleAuth]);
 
-  const register = async (email: string, password: string, name: string) => {
+  const register = useCallback(async (email: string, password: string, name: string) => {
     const res = await api.auth.register(email, password, name);
     handleAuth(res);
-  };
+  }, [handleAuth]);
 
-  const guestLogin = async () => {
+  const guestLogin = useCallback(async () => {
     const res = await api.auth.guest();
     handleAuth(res);
-  };
+  }, [handleAuth]);
 
-  const logout = () => {
-    localStorage.removeItem("token");
+  const logout = useCallback(() => {
+    tokenStore.removeToken();
     setToken(null);
     setUser(null);
-  };
+  }, []);
 
   return (
     <AuthContext.Provider value={{ user, token, loading, login, register, guestLogin, logout }}>
