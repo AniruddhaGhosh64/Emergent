@@ -20,14 +20,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (token) {
+    if (token && !user) {
       api.auth.me().then(setUser).catch(() => {
         localStorage.removeItem("token");
         setToken(null);
       }).finally(() => setLoading(false));
+    } else if (!token) {
+      setLoading(false);
     } else {
       setLoading(false);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
 
   const handleAuth = (res: TokenResponse) => {
