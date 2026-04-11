@@ -15,6 +15,8 @@ from models import (
     PipelineCreate, PipelineUpdate, PipelineResponse, AnalysisResponse,
 )
 from analysis_engine import analyze_pipeline
+from pydantic import BaseModel
+from typing import List, Dict, Any, Optional
 
 load_dotenv()
 
@@ -245,6 +247,34 @@ async def clone_pipeline(pipeline_id: str, user: dict = Depends(get_current_user
     }
     await pipelines_collection.insert_one(clone_doc)
     return _format_pipeline(clone_doc)
+
+
+# --- Import/Export ---
+
+class PipelineImport(BaseModel):
+    name: str
+    description: Optional[str] = ""
+    nodes: List[Dict[str, Any]] = []
+    edges: List[Dict[str, Any]] = []
+
+
+@app.post("/api/pipelines/import", response_model=PipelineResponse)
+async def import_pipeline(data: PipelineImport, user: dict = Depends(get_current_user)):
+    now = datetime.now(timezone.utc).isoformat()
+    doc = {
+        "pipeline_id": str(uuid.uuid4()),
+        "user_id": user["user_id"],
+        "name": data.name,
+        "description": data.description or "",
+        "nodes": data.nodes,
+        "edges": data.edges,
+        "is_template": False,
+        "thumbnail": "",
+        "created_at": now,
+        "updated_at": now,
+    }
+    await pipelines_collection.insert_one(doc)
+    return _format_pipeline(doc)
 
 
 # --- Analysis Routes ---

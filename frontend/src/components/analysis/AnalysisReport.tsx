@@ -43,7 +43,7 @@ export default function AnalysisReport({ analysis, onClose }: AnalysisReportProp
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: 20 }}
-      className="w-80 glass-strong rounded-xl overflow-hidden max-h-[calc(100vh-140px)] flex flex-col"
+      className="w-72 sm:w-80 glass-strong rounded-xl overflow-hidden max-h-[calc(100vh-180px)] sm:max-h-[calc(100vh-140px)] flex flex-col"
       data-testid="analysis-report"
     >
       <ReportHeader onClose={onClose} />

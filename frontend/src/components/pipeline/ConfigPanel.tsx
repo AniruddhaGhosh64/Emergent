@@ -33,7 +33,7 @@ export default function ConfigPanel({ node, onClose, onUpdate }: ConfigPanelProp
 
   return (
     <div
-      className="w-72 glass-strong rounded-xl p-4 overflow-y-auto max-h-[calc(100vh-140px)] animate-slide-right"
+      className="w-64 sm:w-72 glass-strong rounded-xl p-3 sm:p-4 overflow-y-auto max-h-[calc(100vh-180px)] sm:max-h-[calc(100vh-140px)] animate-slide-right"
       data-testid="config-panel"
     >
       <div className="flex items-center justify-between mb-4">

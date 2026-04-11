@@ -8,10 +8,60 @@
   box-sizing: border-box;
 }
 
+:root {
+  --surface: #030712;
+  --paper: #0f172a;
+  --subtle: #1e293b;
+  --hover: #334155;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border: #1e293b;
+  --glass-bg: rgba(15, 23, 42, 0.7);
+  --glass-bg-strong: rgba(15, 23, 42, 0.85);
+  --glass-border: rgba(51, 65, 85, 0.5);
+  --glass-border-strong: rgba(51, 65, 85, 0.6);
+  --scrollbar-track: #0f172a;
+  --scrollbar-thumb: #334155;
+  --dot-color: #334155;
+  --rf-bg: #030712;
+  --rf-handle-border: #0f172a;
+  --rf-edge: #475569;
+  --rf-minimap-bg: #0f172a;
+  --rf-controls-bg: #0f172a;
+  --rf-controls-border: #1e293b;
+  --rf-controls-fill: #94a3b8;
+}
+
+.light {
+  --surface: #f8fafc;
+  --paper: #ffffff;
+  --subtle: #f1f5f9;
+  --hover: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --border: #e2e8f0;
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-bg-strong: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(226, 232, 240, 0.8);
+  --glass-border-strong: rgba(203, 213, 225, 0.8);
+  --scrollbar-track: #f1f5f9;
+  --scrollbar-thumb: #cbd5e1;
+  --dot-color: #cbd5e1;
+  --rf-bg: #f8fafc;
+  --rf-handle-border: #ffffff;
+  --rf-edge: #94a3b8;
+  --rf-minimap-bg: #ffffff;
+  --rf-controls-bg: #ffffff;
+  --rf-controls-border: #e2e8f0;
+  --rf-controls-fill: #475569;
+}
+
 body {
   font-family: "Outfit", sans-serif;
-  background-color: #030712;
-  color: #f8fafc;
+  background-color: var(--surface);
+  color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -29,28 +79,31 @@ code, pre, .font-code {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: var(--scrollbar-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: var(--scrollbar-thumb);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #475569;
 }
+.light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
 
 .glass {
-  background: rgba(15, 23, 42, 0.7);
+  background: var(--glass-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(51, 65, 85, 0.5);
+  border: 1px solid var(--glass-border);
 }
 
 .glass-strong {
-  background: rgba(15, 23, 42, 0.85);
+  background: var(--glass-bg-strong);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(51, 65, 85, 0.6);
+  border: 1px solid var(--glass-border-strong);
 }
 
 .neon-glow-cyan {
@@ -62,10 +115,55 @@ code, pre, .font-code {
 }
 
 .dot-pattern {
-  background-image: radial-gradient(circle, #334155 1px, transparent 1px);
+  background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
+/* Light mode text overrides */
+.light .text-slate-100 { color: #0f172a; }
+.light .text-slate-200 { color: #1e293b; }
+.light .text-slate-300 { color: #334155; }
+.light .text-slate-400 { color: #64748b; }
+.light .text-slate-500 { color: #94a3b8; }
+.light .text-slate-600 { color: #94a3b8; }
+
+/* Light mode bg overrides */
+.light .bg-surface { background-color: #f8fafc; }
+.light .bg-surface-paper { background-color: #ffffff; }
+.light .bg-surface-subtle { background-color: #f1f5f9; }
+.light .bg-surface-hover { background-color: #e2e8f0; }
+.light .bg-surface-subtle\/50 { background-color: rgba(241, 245, 249, 0.5); }
+.light .bg-surface\/80 { background-color: rgba(248, 250, 252, 0.8); }
+
+/* Light mode border overrides */
+.light .border-slate-700 { border-color: #cbd5e1; }
+.light .border-slate-800 { border-color: #e2e8f0; }
+.light .border-slate-800\/50 { border-color: rgba(226, 232, 240, 0.5); }
+
+/* Light mode inputs */
+.light input:not([type="checkbox"]):not([type="radio"]) {
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
+  color: #0f172a;
+}
+.light input::placeholder {
+  color: #94a3b8;
+}
+
+/* Light mode hover */
+.light .hover\:bg-surface-hover:hover { background-color: #e2e8f0; }
+.light .hover\:bg-surface-subtle:hover { background-color: #f1f5f9; }
+
+/* Light mode gradient backgrounds */
+.light .bg-gradient-to-br.from-cyan-950\/40 { --tw-gradient-from: rgba(8, 51, 68, 0.1); }
+.light .bg-gradient-to-br.from-emerald-500\/20 { --tw-gradient-from: rgba(16, 185, 129, 0.08); }
+.light .bg-gradient-to-br.from-purple-500\/20 { --tw-gradient-from: rgba(168, 85, 247, 0.08); }
+.light .bg-gradient-to-br.from-amber-500\/20 { --tw-gradient-from: rgba(245, 158, 11, 0.08); }
+
+/* Light mode dividers */
+.light .bg-slate-800 { background-color: #e2e8f0; }
+
+/* React Flow styles */
 .react-flow__node {
   cursor: grab;
 }
@@ -77,10 +175,10 @@ code, pre, .font-code {
   height: 8px !important;
   border-radius: 50% !important;
   background: #06b6d4 !important;
-  border: 2px solid #0f172a !important;
+  border: 2px solid var(--rf-handle-border) !important;
 }
 .react-flow__edge-path {
-  stroke: #475569 !important;
+  stroke: var(--rf-edge) !important;
   stroke-width: 2 !important;
 }
 .react-flow__edge.selected .react-flow__edge-path {
@@ -96,30 +194,38 @@ code, pre, .font-code {
   to { stroke-dashoffset: -10; }
 }
 .react-flow__background {
-  background-color: #030712 !important;
+  background-color: var(--rf-bg) !important;
 }
 .react-flow__minimap {
-  background: #0f172a !important;
-  border: 1px solid #1e293b !important;
+  background: var(--rf-minimap-bg) !important;
+  border: 1px solid var(--rf-controls-border) !important;
   border-radius: 8px !important;
 }
 .react-flow__controls {
-  border: 1px solid #1e293b !important;
+  border: 1px solid var(--rf-controls-border) !important;
   border-radius: 8px !important;
   overflow: hidden;
 }
 .react-flow__controls-button {
-  background: #0f172a !important;
-  border-bottom: 1px solid #1e293b !important;
-  fill: #94a3b8 !important;
+  background: var(--rf-controls-bg) !important;
+  border-bottom: 1px solid var(--rf-controls-border) !important;
+  fill: var(--rf-controls-fill) !important;
 }
 .react-flow__controls-button:hover {
-  background: #1e293b !important;
-  fill: #f8fafc !important;
+  background: var(--hover) !important;
+  fill: var(--text-primary) !important;
 }
 
-.light body,
-.light {
-  background-color: #f8fafc;
-  color: #0f172a;
+/* Light mode custom node override */
+.light .border-slate-700 { border-color: #cbd5e1; }
+.light .hover\:border-slate-500:hover { border-color: #94a3b8; }
+.light .hover\:border-cyan-500\/30:hover { border-color: rgba(6, 182, 212, 0.3); }
+.light .hover\:border-amber-500\/30:hover { border-color: rgba(245, 158, 11, 0.3); }
+
+/* Light mode shadows for neon effects */
+.light .neon-glow-cyan {
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.15);
+}
+.light .shadow-\[0_0_15px_rgba\(34\,211\,238\,0\.35\)\] {
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.2) !important;
 }

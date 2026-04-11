@@ -69,6 +69,11 @@ export const api = {
     templates: () => request<Pipeline[]>("/api/pipelines/templates"),
     clone: (id: string) =>
       request<Pipeline>(`/api/pipelines/${id}/clone`, { method: "POST" }),
+    import: (data: { name: string; description?: string; nodes: any[]; edges: any[] }) =>
+      request<Pipeline>("/api/pipelines/import", {
+        method: "POST",
+        body: JSON.stringify(data),
+      }),
   },
   analysis: {
     analyze: (pipelineId: string) =>

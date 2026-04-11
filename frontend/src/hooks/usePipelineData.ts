@@ -142,7 +142,7 @@ export function usePipelineData(id: string | undefined) {
 
   return {
     nodes, edges, onNodesChange, onEdgesChange,
-    setNodes, onConnect, onNodeClick, onPaneClick,
+    setNodes, setEdges, onConnect, onNodeClick, onPaneClick,
     pipeline, loading, saving, analyzing,
     analysis, showAnalysis, setShowAnalysis,
     selectedNode, setSelectedNode,
